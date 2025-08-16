@@ -1,0 +1,211 @@
+/* Minimal, cute UI */
+:root{
+  --bg: #f7fbff;
+  --card: rgba(255,255,255,0.75);
+  --ink: #1f2b3a;
+  --muted: #6c7a89;
+  --accent: #ff7eb6;
+  --accent-2: #7ed3ff;
+  --shadow: 0 8px 24px rgba(0,0,0,0.08);
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background-image: url("../img/bg.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* Top bar */
+.topbar{
+  max-width: 900px;
+  margin: 24px auto 0;
+  padding: 16px 20px;
+  background: var(--card);
+  backdrop-filter: blur(6px);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.title{
+  margin: 0 0 10px 0;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  font-size: 40px;
+  text-align: center;
+}
+
+.cow{ filter: drop-shadow(0 2px 0 rgba(0,0,0,0.1)); }
+
+.hud{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.stats{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffffcc;
+  padding: 8px 14px;
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+}
+
+.label{
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.papan-skor, .timer{
+  font-weight: 800;
+  font-size: 22px;
+  padding: 2px 10px;
+  background: linear-gradient(90deg, var(--accent-2), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Button */
+.btn{
+  appearance: none;
+  border: 0;
+  padding: 10px 18px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, var(--accent), #ffa37e);
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform .06s ease, filter .2s ease;
+}
+
+.btn:active{ transform: translateY(1px) scale(0.98); }
+.btn:disabled{
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+/* Stage area */
+.stage{
+  max-width: 900px;
+  margin: 18px auto 40px;
+  padding: 18px;
+}
+
+.container{
+  width: 720px;
+  max-width: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px 22px;
+  cursor: url(../img/palu1.png), auto;
+}
+
+.container:active{
+  cursor: url(../img/palu2.png), auto;
+}
+
+/* Each hole */
+.tanah{
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  position: relative;
+  overflow: hidden;
+  background: var(--card);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.tanah::after{
+  content: '';
+  display: block;
+  width: 100%;
+  height: 48%;
+  background: url(../img/tanah.png) bottom center no-repeat;
+  background-size: 70%;
+  position: absolute;
+  bottom: -10%;
+  left: 0;
+}
+
+/* Character */
+.tikus{
+  width: 100%;
+  height: 100%;
+  background: url(../img/tikus.png) bottom center no-repeat;
+  background-size: 55%;
+  position: absolute;
+  top: 68%;
+  left: 0;
+  transition: top 0.25s cubic-bezier(.2,.8,.2,1);
+  will-change: top;
+}
+
+.tanah.muncul .tikus{
+  top: -6%;
+}
+
+/* Small screens */
+@media (max-width: 560px){
+  .title{ font-size: 32px; }
+  .stats{ gap: 8px; }
+}
+
+
+.modal {
+  position: fixed;
+  z-index: 1000;
+  left: 0; top: 0; right: 0; bottom: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(206,222,255,0.66);
+  transition: opacity 0.25s;
+}
+
+.modal.hidden {
+  pointer-events: none;
+  opacity: 0;
+}
+
+.modal-content {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 40px 32px;
+  text-align: center;
+  min-width: 260px;
+  animation: popin 0.33s cubic-bezier(.27,1.68,.53,.76);
+}
+
+@keyframes popin {
+  0% { transform: scale(0.7) translateY(20px); opacity: 0; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.modal-content h2 {
+  font-size: 2.2rem;
+  margin: 0 0 18px 0;
+}
+
+.final-score {
+  font-size: 1.3rem;
+  margin-bottom: 24px;
+  color: var(--accent-2);
+  font-weight: 700;
+}

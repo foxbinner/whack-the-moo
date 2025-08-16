@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Whack-The-Moo 🐮</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <h1 class="title">Whack‑The‑Moo <span class="cow">🐮</span></h1>
+    <div class="hud">
+      <button type="button" class="btn mulai" onclick="mulai()">Start</button>
+      <div class="stats">
+        <span class="label">Time</span>
+        <span class="timer" id="timer">15</span>
+        <span class="label">Score</span>
+        <span class="papan-skor">0</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="container">
+      <div class="tanah"><div class="tikus"></div></div>
+      <div class="tanah"><div class="tikus"></div></div>
+      <div class="tanah"><div class="tikus"></div></div>
+      <div class="tanah"><div class="tikus"></div></div>
+      <div class="tanah"><div class="tikus"></div></div>
+      <div class="tanah"><div class="tikus"></div></div>
+    </div>
+  </main>
+  
+  <div id="gameover-modal" class="modal hidden">
+    <div class="modal-content">
+      <h2>Game Over!</h2>
+      <p class="final-score"></p>
+      <button id="restart-btn" class="btn">Start Again</button>
+    </div>
+  </div>
+
+  <audio src="audio/Pop.mp3" id="pop"></audio>
+  <script src="js/script.js"></script>
+
+
+</body>
+
+
+</html>

@@ -1,33 +1,42 @@
-/* Minimal, cute UI */
-:root{
+:root {
   --bg: #f7fbff;
-  --card: rgba(255,255,255,0.75);
+  --card: rgba(255, 255, 255, 0.75);
   --ink: #1f2b3a;
   --muted: #6c7a89;
   --accent: #ff7eb6;
   --accent-2: #7ed3ff;
-  --shadow: 0 8px 24px rgba(0,0,0,0.08);
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
   --radius: 16px;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
-html, body {
+html,
+body {
   height: 100%;
+  overflow: hidden;
 }
 
 body {
   margin: 0;
   color: var(--ink);
-  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-family:
+    "Poppins",
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    Arial,
+    sans-serif;
   background-image: url("../img/bg.png");
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
 }
 
-/* Top bar */
-.topbar{
+.topbar {
   max-width: 900px;
   margin: 24px auto 0;
   padding: 16px 20px;
@@ -37,7 +46,7 @@ body {
   box-shadow: var(--shadow);
 }
 
-.title{
+.title {
   margin: 0 0 10px 0;
   font-weight: 800;
   letter-spacing: 0.5px;
@@ -45,9 +54,11 @@ body {
   text-align: center;
 }
 
-.cow{ filter: drop-shadow(0 2px 0 rgba(0,0,0,0.1)); }
+.cow {
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.1));
+}
 
-.hud{
+.hud {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -55,7 +66,7 @@ body {
   flex-wrap: wrap;
 }
 
-.stats{
+.stats {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -65,12 +76,13 @@ body {
   box-shadow: var(--shadow);
 }
 
-.label{
+.label {
   color: var(--muted);
   font-size: 14px;
 }
 
-.papan-skor, .timer{
+.papan-skor,
+.timer {
   font-weight: 800;
   font-size: 22px;
   padding: 2px 10px;
@@ -80,8 +92,7 @@ body {
   color: transparent;
 }
 
-/* Button */
-.btn{
+.btn {
   appearance: none;
   border: 0;
   padding: 10px 18px;
@@ -92,38 +103,40 @@ body {
   letter-spacing: 0.3px;
   cursor: pointer;
   box-shadow: var(--shadow);
-  transition: transform .06s ease, filter .2s ease;
+  transition:
+    transform 0.06s ease,
+    filter 0.2s ease;
 }
 
-.btn:active{ transform: translateY(1px) scale(0.98); }
-.btn:disabled{
-  opacity: .6;
+.btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+.btn:disabled {
+  opacity: 0.6;
   cursor: not-allowed;
 }
 
-/* Stage area */
-.stage{
+.stage {
   max-width: 900px;
   margin: 18px auto 40px;
   padding: 18px;
 }
 
-.container{
+.container {
   width: 720px;
   max-width: 100%;
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 22px 22px;
-  cursor: url(../img/palu1.png), auto;
+  cursor: url(../img/hammer1.png), auto;
 }
 
-.container:active{
-  cursor: url(../img/palu2.png), auto;
+.container:active {
+  cursor: url(../img/hammer2.png), auto;
 }
 
-/* Each hole */
-.tanah{
+.mud {
   width: 100%;
   aspect-ratio: 1 / 1;
   position: relative;
@@ -133,48 +146,54 @@ body {
   box-shadow: var(--shadow);
 }
 
-.tanah::after{
-  content: '';
+.mud::after {
+  content: "";
   display: block;
   width: 100%;
   height: 48%;
-  background: url(../img/tanah.png) bottom center no-repeat;
+  background: url(../img/mud.png) bottom center no-repeat;
   background-size: 70%;
   position: absolute;
   bottom: -10%;
   left: 0;
 }
 
-/* Character */
-.tikus{
+.moo {
   width: 100%;
   height: 100%;
-  background: url(../img/tikus.png) bottom center no-repeat;
+  background: url(../img/moo.png) bottom center no-repeat;
   background-size: 55%;
   position: absolute;
   top: 68%;
   left: 0;
-  transition: top 0.25s cubic-bezier(.2,.8,.2,1);
+  transition: top 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
   will-change: top;
 }
 
-.tanah.muncul .tikus{
+.mud.muncul .moo {
   top: -6%;
 }
 
-/* Small screens */
-@media (max-width: 560px){
-  .title{ font-size: 32px; }
-  .stats{ gap: 8px; }
+@media (max-width: 560px) {
+  .title {
+    font-size: 32px;
+  }
+  .stats {
+    gap: 8px;
+  }
 }
-
 
 .modal {
   position: fixed;
   z-index: 1000;
-  left: 0; top: 0; right: 0; bottom: 0;
-  display: flex; align-items: center; justify-content: center;
-  background: rgba(206,222,255,0.66);
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(206, 222, 255, 0.66);
   transition: opacity 0.25s;
 }
 
@@ -190,12 +209,18 @@ body {
   padding: 40px 32px;
   text-align: center;
   min-width: 260px;
-  animation: popin 0.33s cubic-bezier(.27,1.68,.53,.76);
+  animation: popin 0.33s cubic-bezier(0.27, 1.68, 0.53, 0.76);
 }
 
 @keyframes popin {
-  0% { transform: scale(0.7) translateY(20px); opacity: 0; }
-  100% { transform: scale(1) translateY(0); opacity: 1; }
+  0% {
+    transform: scale(0.7) translateY(20px);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
 }
 
 .modal-content h2 {
